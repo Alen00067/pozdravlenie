@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>С днём рождения, Оля! ❤️</title>
+  <link rel="stylesheet" href="pozdravlenie.css">
+</head>
+<body>
+  <!-- шарики -->
+  <div class="balloons-container">
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+  </div>
+
+  <!-- ТЕЛЕФОН -->
+  <div class="phone-card">
+    <div class="speaker"></div>
+    
+    <div class="phone-screen" id="phoneScreen">
+      <!-- ЭКРАН 1 - Главный -->
+      <div class="screen-content" id="screen1">
+        <div class="greeting">
+          <div class="greeting-line1">
+            <span class="letter">С</span>
+            <span class="letter"> </span>
+            <span class="letter">Д</span>
+            <span class="letter">Н</span>
+            <span class="letter">Ё</span>
+            <span class="letter">М</span>
+          </div>
+          <div class="greeting-line2">
+            <span class="letter">Р</span>
+            <span class="letter">О</span>
+            <span class="letter">Ж</span>
+            <span class="letter">Д</span>
+            <span class="letter">Е</span>
+            <span class="letter">Н</span>
+            <span class="letter">И</span>
+            <span class="letter">Я</span>
+          </div>
+        </div>
+        <div class="name">
+          <span class="letter-name">О</span>
+          <span class="letter-name">Л</span>
+          <span class="letter-name">Я</span>
+          <span class="letter-name">!</span>
+        </div>
+        <div class="sub-message">
+          <span class="letter-sub">С</span>
+          <span class="letter-sub">А</span>
+          <span class="letter-sub">М</span>
+          <span class="letter-sub">А</span>
+          <span class="letter-sub">Я</span>
+          <span class="letter-sub"> </span>
+          <span class="letter-sub">Л</span>
+          <span class="letter-sub">У</span>
+          <span class="letter-sub">Ч</span>
+          <span class="letter-sub">Ш</span>
+          <span class="letter-sub">А</span>
+          <span class="letter-sub">Я</span>
+          <span class="letter-sub">!</span>
+        </div>
+        <div class="deco-shapes" id="decoShapes">
+          <span class="emoji-btn" onclick="burstConfetti(this)">🎈</span>
+          <span class="emoji-btn" onclick="burstConfetti(this)">🎂</span>
+          <span class="emoji-btn" onclick="burstConfetti(this)">🎈</span>
+        </div>
+        <div class="button-group">
+          <button class="next-btn" onclick="switchScreen(2)">
+            Продолжим праздник
+          </button>
+          <button class="next-btn create-btn" onclick="switchScreen(3)">
+            🎨 Создать открытку
+          </button>
+        </div>
+      </div>
+
+      <!-- ЭКРАН 2 - Сюрприз -->
+      <div class="screen-content" id="screen2" style="display: none;">
+        <div class="loader-container" id="loaderContainer">
+          <div class="loader">
+            <div class="heart-loader">💖</div>
+            <div class="loader-text">Загружаем сюрприз...</div>
+            <div class="loader-spinner"></div>
+          </div>
+        </div>
+        <div class="second-content" id="secondContent" style="display: none;">
+          <h2 class="second-title">Сюрприз для Оли</h2>
+          <p class="second-sub">Нажми на сердечко</p>
+          <div class="interactive-area">
+            <div class="heart-container" onclick="showWish()">
+              <div class="big-heart">💖</div>
+            </div>
+            <div class="wish-message" id="wishMessage">
+              <p>✨ Ты самая замечательная! ✨</p>
+              <p>💫 Пусть все мечты сбываются! 💫</p>
+              <p>🌸 Счастья, здоровья и любви! 🌸</p>
+            </div>
+          </div>
+          <button class="back-btn" onclick="switchScreen(1)">⬅ Назад</button>
+        </div>
+      </div>
+
+      <!-- ЭКРАН 3 - Создание открытки -->
+      <div class="screen-content" id="screen3" style="display: none;">
+        <!-- Шаг 1: Торт -->
+        <div class="builder-step" id="step1">
+          <h2 class="second-title" style="font-size: 1.3rem;">🍰 Шаг 1: Собери торт</h2>
+          <div class="cake-builder">
+            <div class="cake-preview" id="cakePreview">
+              <div class="cake-candle">🕯️</div>
+              <div class="cake-layer frosting" id="frostingLayer" style="background: #ff6b9d;"></div>
+              <div class="cake-layer filling" id="fillingLayer" style="background: #ffd93d;"></div>
+              <div class="cake-layer sponge" id="spongeLayer" style="background: #d4a373;"></div>
+            </div>
+            <div class="cake-controls">
+              <div class="control-group">
+                <label>Глазурь</label>
+                <div class="control-buttons">
+                  <button class="control-btn" onclick="changeColor('frosting', -1)">◀</button>
+                  <span class="color-preview" id="frostingColor" style="background: #ff6b9d;"></span>
+                  <button class="control-btn" onclick="changeColor('frosting', 1)">▶</button>
+                </div>
+              </div>
+              <div class="control-group">
+                <label>Начинка</label>
+                <div class="control-buttons">
+                  <button class="control-btn" onclick="changeColor('filling', -1)">◀</button>
+                  <span class="color-preview" id="fillingColor" style="background: #ffd93d;"></span>
+                  <button class="control-btn" onclick="changeColor('filling', 1)">▶</button>
+                </div>
+              </div>
+              <div class="control-group">
+                <label>Корж</label>
+                <div class="control-buttons">
+                  <button class="control-btn" onclick="changeColor('sponge', -1)">◀</button>
+                  <span class="color-preview" id="spongeColor" style="background: #d4a373;"></span>
+                  <button class="control-btn" onclick="changeColor('sponge', 1)">▶</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="next-btn step-btn" onclick="goToStep(2)">Далее ➜</button>
+        </div>
+
+        <!-- Шаг 2: Украшения -->
+        <div class="builder-step" id="step2" style="display: none;">
+          <h2 class="second-title" style="font-size: 1.3rem;">✨ Шаг 2: Укрась открытку</h2>
+          <p style="color: #880e4f; font-size: 0.9rem; margin-bottom: 10px;">Выбери украшение для углов открытки</p>
+          <div class="decoration-selector">
+            <button class="control-btn" onclick="changeDecoration(-1)">◀</button>
+            <span class="decoration-display" id="decorationDisplay">🌸</span>
+            <button class="control-btn" onclick="changeDecoration(1)">▶</button>
+          </div>
+          <div class="step-buttons">
+            <button class="back-btn" onclick="goToStep(1)">⬅ Назад</button>
+            <button class="next-btn step-btn" onclick="goToStep(3)">Далее ➜</button>
+          </div>
+        </div>
+
+        <!-- Шаг 3: Желание -->
+        <div class="builder-step" id="step3" style="display: none;">
+          <h2 class="second-title" style="font-size: 1.3rem;">💫 Шаг 3: Загадай желание</h2>
+          <p style="color: #880e4f; font-size: 0.9rem; margin-bottom: 10px;">Что хочешь большего всего в этом году?</p>
+          <div class="wish-selector">
+            <button class="control-btn" onclick="changeWish(-1)">◀</button>
+            <span class="wish-display" id="wishDisplay">💰</span>
+            <button class="control-btn" onclick="changeWish(1)">▶</button>
+          </div>
+          <div class="step-buttons">
+            <button class="back-btn" onclick="goToStep(2)">⬅ Назад</button>
+            <button class="next-btn step-btn" onclick="showCard()">🎁 Посмотреть открытку</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ОТКРЫТКА -->
+  <div class="card-overlay" id="cardOverlay" onclick="closeCard()">
+    <div class="card-container">
+      <div class="card-pages">
+        <div class="card-page card-page-left">
+          <div class="card-content">
+            <div class="card-greeting">
+              <span class="card-letter">С</span>
+              <span class="card-letter"> </span>
+              <span class="card-letter">Д</span>
+              <span class="card-letter">Н</span>
+              <span class="card-letter">Ё</span>
+              <span class="card-letter">М</span>
+              <span class="card-letter"> </span>
+              <span class="card-letter">Р</span>
+              <span class="card-letter">О</span>
+              <span class="card-letter">Ж</span>
+              <span class="card-letter">Д</span>
+              <span class="card-letter">Е</span>
+              <span class="card-letter">Н</span>
+              <span class="card-letter">И</span>
+              <span class="card-letter">Я</span>
+            </div>
+            <div class="card-name">ОЛЯ!</div>
+            <div class="card-cake-wrapper" id="cardCakeWrapper"></div>
+          </div>
+        </div>
+        <div class="card-page card-page-right">
+          <!-- Украшения в углах -->
+          <div class="corner-decoration corner-tl" id="cornerTL">🌸</div>
+          <div class="corner-decoration corner-tr" id="cornerTR">🌸</div>
+          <div class="corner-decoration corner-bl" id="cornerBL">🌸</div>
+          <div class="corner-decoration corner-br" id="cornerBR">🌸</div>
+          
+          <div class="card-content card-content-right">
+            <div class="card-message">
+              <p>✨ Мы желаем, чтобы в этом году</p>
+              <p>было много - <span id="wishText">денег</span>! ✨</p>
+            </div>
+            <div class="card-hearts">
+              <span>💖</span>
+              <span>💕</span>
+              <span>💗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-close-btn" onclick="event.stopPropagation(); closeCard();">✕ Закрыть</div>
+    </div>
+  </div>
+
+  <script>
+    let loaderTimer;
+    let currentStep = 1;
+    
+    // Индексы цветов
+    let frostingIndex = 0;
+    let fillingIndex = 0;
+    let spongeIndex = 0;
+    
+    // Индексы для выбора
+    let decorationIndex = 0;
+    let wishIndex = 0;
+
+    // Массивы для выбора
+    const decorations = ['🌸', '⭐', '🌈', '🎀', '🌺'];
+    const wishes = [
+      { emoji: '💰', text: 'денег' },
+      { emoji: '🚗', text: 'машину' },
+      { emoji: '✈️', text: 'путешествий' },
+      { emoji: '💖', text: 'любви' },
+      { emoji: '🏠', text: 'дом' }
+    ];
+
+    // Цветовые палитры
+    const frostingColors = ['#ff6b9d', '#ff4081', '#e91e63', '#f06292', '#ec407a', '#d81b60'];
+    const fillingColors = ['#ffd93d', '#ff9f43', '#feca57', '#ffb347', '#ff8a5c', '#ff6b6b'];
+    const spongeColors = ['#d4a373', '#b8956a', '#a67c52', '#c9b99a', '#e8d5b7', '#f0e0c8'];
+
+    function switchScreen(screenNumber) {
+      const screen1 = document.getElementById('screen1');
+      const screen2 = document.getElementById('screen2');
+      const screen3 = document.getElementById('screen3');
+      const loaderContainer = document.getElementById('loaderContainer');
+      const secondContent = document.getElementById('secondContent');
+      
+      screen1.style.display = 'none';
+      screen2.style.display = 'none';
+      screen3.style.display = 'none';
+      
+      if (screenNumber === 1) {
+        screen1.style.display = 'block';
+        clearTimeout(loaderTimer);
+        loaderContainer.style.display = 'flex';
+        secondContent.style.display = 'none';
+        const wish = document.getElementById('wishMessage');
+        wish.style.opacity = '0';
+        wish.style.transform = 'scale(0.8)';
+        const heart = document.querySelector('.big-heart');
+        if (heart) heart.textContent = '💖';
+      } else if (screenNumber === 2) {
+        screen2.style.display = 'block';
+        loaderContainer.style.display = 'flex';
+        secondContent.style.display = 'none';
+        clearTimeout(loaderTimer);
+        loaderTimer = setTimeout(() => {
+          loaderContainer.style.display = 'none';
+          secondContent.style.display = 'block';
+          secondContent.style.animation = 'fadeIn 0.5s ease';
+        }, 2000);
+      } else if (screenNumber === 3) {
+        screen3.style.display = 'block';
+        // Сброс
+        frostingIndex = 0;
+        fillingIndex = 0;
+        spongeIndex = 0;
+        decorationIndex = 0;
+        wishIndex = 0;
+        currentStep = 1;
+        updateCake();
+        updateDecoration();
+        updateWish();
+        showStep(1);
+      }
+    }
+
+    function showStep(step) {
+      document.getElementById('step1').style.display = 'none';
+      document.getElementById('step2').style.display = 'none';
+      document.getElementById('step3').style.display = 'none';
+      document.getElementById('step' + step).style.display = 'block';
+      currentStep = step;
+    }
+
+    function goToStep(step) {
+      showStep(step);
+    }
+
+    // === Торт ===
+    function changeColor(part, direction) {
+      if (part === 'frosting') {
+        frostingIndex = (frostingIndex + direction + frostingColors.length) % frostingColors.length;
+        document.getElementById('frostingLayer').style.background = frostingColors[frostingIndex];
+        document.getElementById('frostingColor').style.background = frostingColors[frostingIndex];
+      } else if (part === 'filling') {
+        fillingIndex = (fillingIndex + direction + fillingColors.length) % fillingColors.length;
+        document.getElementById('fillingLayer').style.background = fillingColors[fillingIndex];
+        document.getElementById('fillingColor').style.background = fillingColors[fillingIndex];
+      } else if (part === 'sponge') {
+        spongeIndex = (spongeIndex + direction + spongeColors.length) % spongeColors.length;
+        document.getElementById('spongeLayer').style.background = spongeColors[spongeIndex];
+        document.getElementById('spongeColor').style.background = spongeColors[spongeIndex];
+      }
+    }
+
+    function updateCake() {
+      document.getElementById('frostingLayer').style.background = frostingColors[frostingIndex];
+      document.getElementById('frostingColor').style.background = frostingColors[frostingIndex];
+      document.getElementById('fillingLayer').style.background = fillingColors[fillingIndex];
+      document.getElementById('fillingColor').style.background = fillingColors[fillingIndex];
+      document.getElementById('spongeLayer').style.background = spongeColors[spongeIndex];
+      document.getElementById('spongeColor').style.background = spongeColors[spongeIndex];
+    }
+
+    // === Украшения ===
+    function changeDecoration(direction) {
+      decorationIndex = (decorationIndex + direction + decorations.length) % decorations.length;
+      updateDecoration();
+    }
+
+    function updateDecoration() {
+      document.getElementById('decorationDisplay').textContent = decorations[decorationIndex];
+    }
+
+    // === Желание ===
+    function changeWish(direction) {
+      wishIndex = (wishIndex + direction + wishes.length) % wishes.length;
+      updateWish();
+    }
+
+    function updateWish() {
+      document.getElementById('wishDisplay').textContent = wishes[wishIndex].emoji;
+    }
+
+    // === Показать открытку ===
+    function showCard() {
+      const frosting = frostingColors[frostingIndex];
+      const filling = fillingColors[fillingIndex];
+      const sponge = spongeColors[spongeIndex];
+      const decoration = decorations[decorationIndex];
+      const wish = wishes[wishIndex];
+      
+      // Торт на левую страницу
+      const wrapper = document.getElementById('cardCakeWrapper');
+      wrapper.innerHTML = '';
+      const miniCake = document.createElement('div');
+      miniCake.className = 'card-mini-cake';
+      miniCake.innerHTML = `
+        <div class="card-mini-candle">🕯️</div>
+        <div class="card-mini-layer" style="background: ${frosting}; height: 20px; border-radius: 8px 8px 0 0;"></div>
+        <div class="card-mini-layer" style="background: ${filling}; height: 15px;"></div>
+        <div class="card-mini-layer" style="background: ${sponge}; height: 20px; border-radius: 0 0 8px 8px;"></div>
+      `;
+      wrapper.appendChild(miniCake);
+
+      // Украшения в 4-х углах правой страницы
+      document.getElementById('cornerTL').textContent = decoration;
+      document.getElementById('cornerTR').textContent = decoration;
+      document.getElementById('cornerBL').textContent = decoration;
+      document.getElementById('cornerBR').textContent = decoration;
+
+      // Текст с желанием
+      document.getElementById('wishText').textContent = wish.text;
+      
+      document.getElementById('cardOverlay').style.display = 'flex';
+      
+      const rect = document.querySelector('.phone-card').getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      createConfetti(centerX, centerY);
+    }
+
+    function closeCard() {
+      document.getElementById('cardOverlay').style.display = 'none';
+      switchScreen(1);
+    }
+
+    function createConfetti(centerX, centerY) {
+      const emojis = ['🎊', '🎉', '✨', '🌟', '💖', '🎈', '🎂', '💕', '🌸', '⭐'];
+      
+      for (let i = 0; i < 20; i++) {
+        const confetti = document.createElement('div');
+        const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+        const angle = Math.random() * 2 * Math.PI;
+        const distance = 60 + Math.random() * 120;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance - 40;
+        const size = 18 + Math.random() * 25;
+        
+        confetti.textContent = randomEmoji;
+        confetti.style.cssText = `
+          position: fixed;
+          left: ${centerX}px;
+          top: ${centerY}px;
+          font-size: ${size}px;
+          pointer-events: none;
+          z-index: 9999;
+          transition: all 1s cubic-bezier(0.2, 0.8, 0.3, 1.2);
+          opacity: 1;
+          transform: translate(0, 0) rotate(0deg) scale(1);
+        `;
+        document.body.appendChild(confetti);
+        
+        requestAnimationFrame(() => {
+          confetti.style.transform = `translate(${dx}px, ${dy}px) rotate(${Math.random() * 720}deg) scale(0.2)`;
+          confetti.style.opacity = '0';
+        });
+        
+        setTimeout(() => {
+          confetti.remove();
+        }, 1100);
+      }
+    }
+
+    function burstConfetti(element) {
+      if (!element) return;
+      
+      element.style.transform = 'scale(1.4)';
+      setTimeout(() => {
+        element.style.transform = 'scale(1)';
+      }, 200);
+      
+      const rect = element.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      createConfetti(centerX, centerY);
+    }
+
+    function showWish() {
+      const wish = document.getElementById('wishMessage');
+      const heart = document.querySelector('.big-heart');
+      
+      if (!wish || !heart) return;
+      
+      if (wish.style.opacity === '1') {
+        wish.style.opacity = '0';
+        wish.style.transform = 'scale(0.8)';
+        heart.textContent = '💖';
+      } else {
+        wish.style.opacity = '1';
+        wish.style.transform = 'scale(1)';
+        heart.textContent = '💕';
+        createFloatingHearts();
+      }
+    }
+
+    function createFloatingHearts() {
+      const area = document.querySelector('.interactive-area');
+      if (!area) return;
+      
+      for (let i = 0; i < 6; i++) {
+        const heart = document.createElement('span');
+        heart.textContent = '❤️';
+        heart.style.cssText = `
+          position: absolute;
+          font-size: ${20 + Math.random() * 25}px;
+          left: ${Math.random() * 80 + 10}%;
+          top: ${Math.random() * 80 + 10}%;
+          animation: floatHeart 1.5s ease-out forwards;
+          pointer-events: none;
+        `;
+        area.appendChild(heart);
+        setTimeout(() => heart.remove(), 1500);
+      }
+    }
+
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes floatHeart {
+        0% { transform: translateY(0) scale(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(-100px) scale(1.5) rotate(20deg); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
